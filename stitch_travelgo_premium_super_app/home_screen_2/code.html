@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TravelGo - Premium Global Concierge</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#00513b",
+                        "on-primary-fixed-variant": "#3f465f",
+                        "tertiary-fixed-dim": "#27e0a9",
+                        "on-background": "#191c1d",
+                        "on-secondary-container": "#003a5c",
+                        "on-tertiary-container": "#00966f",
+                        "inverse-primary": "#bfc5e4",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#cde5ff",
+                        "surface-bright": "#f8f9fa",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f8f9fa",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#46464d",
+                        "surface-container-high": "#e7e8e9",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#dce1ff",
+                        "on-secondary-fixed-variant": "#004b74",
+                        "primary-fixed-dim": "#bfc5e4",
+                        "surface": "#f8f9fa",
+                        "outline-variant": "#c6c6ce",
+                        "surface-variant": "#e1e3e4",
+                        "primary-container": "#141a32",
+                        "on-primary-container": "#7c839f",
+                        "on-secondary-fixed": "#001d32",
+                        "tertiary-container": "#002116",
+                        "surface-tint": "#575d78",
+                        "surface-container": "#edeeef",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "secondary-fixed-dim": "#94ccff",
+                        "tertiary": "#000000",
+                        "tertiary-fixed": "#54fdc4",
+                        "on-primary-fixed": "#141a32",
+                        "secondary-container": "#0da8fd",
+                        "surface-container-low": "#f3f4f5",
+                        "inverse-surface": "#2e3132",
+                        "on-surface": "#191c1d",
+                        "surface-container-highest": "#e1e3e4",
+                        "primary": "#000000",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-tertiary-fixed": "#002116",
+                        "secondary": "#006399",
+                        "outline": "#76767e",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.25rem",
+                        "3xl": "2rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "gutter": "20px",
+                        "lg": "40px",
+                        "md": "24px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "80px",
+                        "base": "8px",
+                        "xl": "64px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "0", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .glass-dark {
+            background: rgba(10, 17, 40, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #0A1128 0%, #003a5c 100%);
+        }
+
+        .promo-scroll {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 20px;
+        }
+        .promo-item {
+            flex: 0 0 85%;
+            scroll-snap-align: center;
+        }
+        @media (min-width: 768px) {
+            .promo-item { flex: 0 0 45%; }
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-md shadow-sm border-b border-white/10 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20">
+<div class="flex items-center gap-3">
+<img alt="TravelGo Logo" class="h-10 w-10 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUYpgR1D-5yagUKvYVTQOtANB97xja7tJ-0BXIhFE_OsRDSj8cEZnrv5ht0LHqG1d5Cu89E91SMBiGUTDU4fSYtKO8u-MC7xnc3zpGhLDFvoiGmNL-jGLNanrSPzAHBolhpA9bWfZo8jk2DZs4oN5FzK8_TYeleRwlhopfymgAqPJLZm-bZmRdZHA5pEdkyoReOis25xFkkNpw_avFqXPksK1PKQcmXTMN8hP5jGmTJF9HunXZELpSWE_dHrazqFbKnls4cw2trhI"/>
+<span class="font-headline-lg text-headline-lg font-bold text-primary">TravelGo</span>
+</div>
+<div class="hidden md:flex items-center gap-6">
+<div class="flex items-center gap-2 bg-surface-container rounded-full px-4 py-2 hover:opacity-80 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined text-secondary">location_on</span>
+<span class="font-label-sm text-label-sm text-on-surface">Paris, FR</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="p-2 rounded-full hover:bg-surface-container-high transition-colors cursor-pointer">
+<span class="material-symbols-outlined">notifications</span>
+</div>
+<div class="h-10 w-10 rounded-full border-2 border-secondary p-0.5 overflow-hidden active:scale-95 transition-transform cursor-pointer">
+<img class="w-full h-full rounded-full object-cover" data-alt="A professional and elegant headshot of a premium travel app user, a middle-aged sophisticated traveler with a kind smile, clean lighting, high-end corporate aesthetic, set against a blurred Parisian cafe background with soft focus and cool tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvFjoUCMb03oQAxJASbVLF0kKsoLUAf67CS-k913aG3wibAsVlNjhbFVp1szfR-zEzedH9vOP5r4ZD-db4pSqgWOSUvJGVIa44lL3zCJgz9HxkITwOcbqyTO0158-hLg3i3J7vD0RfVUFJrN5o-zp5TcALGTVNImipL3oWtld0fTjIGC4m_Xe8kiVAYjAXKTwEGPtgSXo0TMW3n_NFxjlrNik8NwHw6tdGM1zkjtjbGoUkkuGb-kHZDacOYNh8b6ghm3ye9O5CCP8"/>
+</div>
+</div>
+</header>
+<main class="mt-20">
+<!-- Hero Section -->
+<section class="hero-gradient pt-16 pb-32 px-margin-mobile md:px-margin-desktop text-white relative overflow-hidden">
+<div class="relative z-10 max-w-4xl">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-4">Hello, Explorer!</h1>
+<p class="font-body-lg text-body-lg opacity-80 max-w-xl">Your luxury journey begins here. Discover curated experiences and world-class hospitality tailored to your desires.</p>
+</div>
+<!-- Atmospheric micro-interaction element -->
+<div class="absolute -right-20 -top-20 w-96 h-96 bg-secondary opacity-20 blur-[100px] rounded-full"></div>
+<div class="absolute -left-20 -bottom-20 w-80 h-80 bg-tertiary-fixed-dim opacity-10 blur-[100px] rounded-full"></div>
+</section>
+<!-- Search Widget (Glassmorphism Overlay) -->
+<section class="px-margin-mobile md:px-margin-desktop -mt-16 relative z-20">
+<div class="glass p-1 md:p-2 rounded-3xl shadow-xl max-w-5xl mx-auto">
+<div class="bg-white rounded-2xl overflow-hidden shadow-sm">
+<!-- Multi-tab Header -->
+<div class="flex border-b border-surface-variant">
+<button class="flex-1 py-4 flex items-center justify-center gap-2 border-b-2 border-secondary text-secondary font-bold" onclick="switchTab('flights')">
+<span class="material-symbols-outlined">flight</span>
+<span class="font-label-sm">Flights</span>
+</button>
+<button class="flex-1 py-4 flex items-center justify-center gap-2 text-outline hover:bg-surface-container-low transition-colors" onclick="switchTab('hotels')">
+<span class="material-symbols-outlined">hotel</span>
+<span class="font-label-sm">Hotels</span>
+</button>
+<button class="flex-1 py-4 flex items-center justify-center gap-2 text-outline hover:bg-surface-container-low transition-colors" onclick="switchTab('packages')">
+<span class="material-symbols-outlined">card_travel</span>
+<span class="font-label-sm">Packages</span>
+</button>
+</div>
+<!-- Search Controls -->
+<div class="p-6 grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="relative group">
+<label class="absolute -top-2.5 left-3 px-1 bg-white text-[10px] font-bold text-secondary tracking-widest uppercase">Destination</label>
+<div class="flex items-center gap-3 bg-surface-container-low p-4 rounded-xl border border-transparent focus-within:border-secondary transition-all">
+<span class="material-symbols-outlined text-outline">location_on</span>
+<input class="bg-transparent border-none focus:ring-0 p-0 w-full font-body-md text-on-surface placeholder:text-outline" placeholder="Where to?" type="text"/>
+</div>
+</div>
+<div class="relative group">
+<label class="absolute -top-2.5 left-3 px-1 bg-white text-[10px] font-bold text-secondary tracking-widest uppercase">Departure</label>
+<div class="flex items-center gap-3 bg-surface-container-low p-4 rounded-xl border border-transparent focus-within:border-secondary transition-all">
+<span class="material-symbols-outlined text-outline">calendar_today</span>
+<input class="bg-transparent border-none focus:ring-0 p-0 w-full font-body-md text-on-surface placeholder:text-outline" placeholder="Add Date" type="text"/>
+</div>
+</div>
+<div class="relative group">
+<label class="absolute -top-2.5 left-3 px-1 bg-white text-[10px] font-bold text-secondary tracking-widest uppercase">Travelers</label>
+<div class="flex items-center gap-3 bg-surface-container-low p-4 rounded-xl border border-transparent focus-within:border-secondary transition-all">
+<span class="material-symbols-outlined text-outline">person</span>
+<input class="bg-transparent border-none focus:ring-0 p-0 w-full font-body-md text-on-surface placeholder:text-outline" placeholder="1 Guest" type="text"/>
+</div>
+</div>
+<button class="bg-secondary text-white rounded-xl font-bold font-headline-md flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-secondary/20 h-full py-4 md:py-0">
+                            Search
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Actions Grid -->
+<section class="mt-12 px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-3 md:grid-cols-9 gap-4 md:gap-6">
+<div class="flex flex-col items-center gap-2 cursor-pointer group">
+<div class="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all duration-300">
+<span class="material-symbols-outlined text-3xl">flight</span>
+</div>
+<span class="font-label-sm text-label-sm">Flights</span>
+</div>
+<div class="flex flex-col items-center gap-2 cursor-pointer group">
+<div class="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all duration-300">
+<span class="material-symbols-outlined text-3xl">hotel</span>
+</div>
+<span class="font-label-sm text-label-sm">Hotels</span>
+</div>
+<div class="flex flex-col items-center gap-2 cursor-pointer group">
+<div class="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all duration-300">
+<span class="material-symbols-outlined text-3xl">card_travel</span>
+</div>
+<span class="font-label-sm text-label-sm">Packages</span>
+</div>
+<div class="flex flex-col items-center gap-2 cursor-pointer group">
+<div class="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all duration-300">
+<span class="material-symbols-outlined text-3xl">train</span>
+</div>
+<span class="font-label-sm text-label-sm">Trains</span>
+</div>
+<div class="flex flex-col items-center gap-2 cursor-pointer group">
+<div class="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all duration-300">
+<span class="material-symbols-outlined text-3xl">directions_bus</span>
+</div>
+<span class="font-label-sm text-label-sm">Buses</span>
+</div>
+<div class="flex flex-col items-center gap-2 cursor-pointer group">
+<div class="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all duration-300">
+<span class="material-symbols-outlined text-3xl">local_taxi</span>
+</div>
+<span class="font-label-sm text-label-sm">Cabs</span>
+</div>
+<div class="flex flex-col items-center gap-2 cursor-pointer group">
+<div class="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all duration-300">
+<span class="material-symbols-outlined text-3xl">directions_boat</span>
+</div>
+<span class="font-label-sm text-label-sm">Cruises</span>
+</div>
+<div class="flex flex-col items-center gap-2 cursor-pointer group">
+<div class="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all duration-300">
+<span class="material-symbols-outlined text-3xl">description</span>
+</div>
+<span class="font-label-sm text-label-sm">Visa</span>
+</div>
+<div class="flex flex-col items-center gap-2 cursor-pointer group">
+<div class="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all duration-300">
+<span class="material-symbols-outlined text-3xl">health_and_safety</span>
+</div>
+<span class="font-label-sm text-label-sm">Insurance</span>
+</div>
+</div>
+</section>
+<!-- Featured Promo Banners (Auto-scrolling simulation) -->
+<section class="mt-16">
+<div class="px-margin-mobile md:px-margin-desktop mb-4 flex justify-between items-end">
+<h2 class="font-headline-md text-headline-md text-primary">Limited Offers</h2>
+<button class="text-secondary font-bold text-label-sm">View All</button>
+</div>
+<div class="promo-scroll hide-scrollbar px-margin-mobile md:px-margin-desktop">
+<div class="promo-item relative h-52 rounded-3xl overflow-hidden shadow-lg group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A luxurious tropical resort at sunset with overwater bungalows, turquoise ocean water, golden hour lighting, cinematic composition, high-end travel aesthetics, soft oranges and deep blues, professional wide-angle photography." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA2OkB1kunT_u-OTOgvW57ajIn86cZHRtRMRxZvOpraVOzy31GsoUht7_oWRHAX3hnlyc1wS_gme9LJsNbilIJ9tyBizHYg6Tn-3PbVlBOw4L1kitIYdMfPhywVq_H7jriiE5cb9VSkSpGlw0nNaXZ2_3nujYvhhY5AiRtL9l3yIWpH7d62Ph5awmN0IYhZ9tnsWpEYiev9CrSOCyKcxRq-q2Dau5OfXpvGDVRb_EsOC1BQyKbgpoFqLANSttL3Vsl4xa0NaTPC5H8')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent"></div>
+<div class="absolute inset-0 p-8 flex flex-col justify-center">
+<span class="inline-block bg-secondary text-white text-[10px] px-3 py-1 rounded-full w-fit mb-2 font-bold uppercase tracking-widest">Early Bird</span>
+<h3 class="text-white font-headline-md text-2xl mb-1">Maldives Escape</h3>
+<p class="text-white/80 font-body-md">Save up to 30% on Villa bookings</p>
+</div>
+</div>
+<div class="promo-item relative h-52 rounded-3xl overflow-hidden shadow-lg group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="The Swiss Alps in winter, snow-covered mountains, a cozy luxury ski chalet with warm lights glowing through large windows, twilight scene, serene atmosphere, blue and white palette, premium lifestyle photography." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCOcyRCI7GyVR1g_jVdIpqZUryfOLD6hD4rHchsEUNK86ZAxasPqsLsQMDYxSZMry4VhWZNGf7UJvnbDlPeV2sNlJnHXbREZ4zQcyDQHcjZyatU4Zl4NLZ6CZy_2eejvoZUVy7A84neJ7Cu0fDG0r40VDHwe3eHpq8mFYEXidSyqXg-Bxf26aiHOGNFZbdYnMTQgbbbJ0FtmxiSRjjoeCB6x0RHV7FWnp_iYEO4_fTaG3cDtXfw-TT0tQMo2cgpF9KGvvWYe7kWZEU')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent"></div>
+<div class="absolute inset-0 p-8 flex flex-col justify-center">
+<span class="inline-block bg-tertiary-fixed-dim text-on-tertiary-fixed text-[10px] px-3 py-1 rounded-full w-fit mb-2 font-bold uppercase tracking-widest">Winter 2024</span>
+<h3 class="text-white font-headline-md text-2xl mb-1">Alpine Luxury</h3>
+<p class="text-white/80 font-body-md">Complimentary ski pass included</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Popular Destinations (Horizontal Cards) -->
+<section class="mt-16">
+<div class="px-margin-mobile md:px-margin-desktop mb-6 flex justify-between items-end">
+<h2 class="font-headline-md text-headline-md text-primary">Popular Destinations</h2>
+</div>
+<div class="flex overflow-x-auto gap-6 px-margin-mobile md:px-margin-desktop hide-scrollbar pb-6">
+<!-- Tokyo Card -->
+<div class="min-w-[280px] group cursor-pointer">
+<div class="relative h-80 rounded-2xl overflow-hidden mb-3">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Tokyo skyline at night with Mount Fuji in the distance, vibrant neon lights, futuristic city lights, crisp high-resolution photography, deep blues and glowing purples, world-class city aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBmK2qlKmczsGzcV_pCvWAxOlt5uZMvMEzupEHLCaVs4ytFucwqDh04trNenDI2my0daNks_sxSNNlbdH_HBFlcpy2VTPNSGI_GAXmJ5xRvtVPxjij6nOYOQa9_d27f2ONp1JncxKKt6YM0GIfYhzYcdfEdcS_rvvbN3J7kE6awcnf45HTBb6fx9vD4hTpt0qRmRlXx1w9SCl_nG0dwAG4Bf61IKKXrzyblC7JiCf93ECfGpZbAHugs0iVZ-B_6kCYPxo4h8tSZ2E"/>
+<div class="absolute top-4 left-4 glass-dark px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-yellow-400 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-white font-bold text-xs">4.9</span>
+</div>
+</div>
+<h4 class="font-headline-md text-lg text-primary">Tokyo, Japan</h4>
+<div class="flex items-center justify-between mt-1">
+<span class="text-outline font-body-md">Starting from</span>
+<span class="text-secondary font-bold font-headline-md">$1,299</span>
+</div>
+</div>
+<!-- Santorini Card -->
+<div class="min-w-[280px] group cursor-pointer">
+<div class="relative h-80 rounded-2xl overflow-hidden mb-3">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Santorini Greece white buildings with blue domes overlooking the Mediterranean Sea, bright daylight, high-key lighting, clean minimalist travel vibe, bright whites and vibrant blues, luxury vacation feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3yRlL0qFKQPGV5erJ78JTZRDqE0x9jSMv6EmFpmihgVWnRN09htj0qj8Vy8y42Yc524VM7JGCBT5MX-dC6trXZjJJYbNibifkkjQI4o9_gJOgTSPoLOdOP3WbMgpDAj-qBWn0sAiuMN4w8iOH5oPxuc8Fj85NKdkaKZ0hF8_XgxLvz2py0Q-YNJLJAPRgVS9cXBbwW6bJBBjx7bYOKmExQu0fV6buEHmSzVdPqgTHjCEKMxGbWzc5R5h9e-8MI2bJ68NcYiuExho"/>
+<div class="absolute top-4 left-4 glass-dark px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-yellow-400 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-white font-bold text-xs">4.8</span>
+</div>
+</div>
+<h4 class="font-headline-md text-lg text-primary">Santorini, Greece</h4>
+<div class="flex items-center justify-between mt-1">
+<span class="text-outline font-body-md">Starting from</span>
+<span class="text-secondary font-bold font-headline-md">$850</span>
+</div>
+</div>
+<!-- Amalfi Card -->
+<div class="min-w-[280px] group cursor-pointer">
+<div class="relative h-80 rounded-2xl overflow-hidden mb-3">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Amalfi Coast in Italy, colorful cliffside houses, turquoise sea water, luxury yachts, vibrant Mediterranean summer light, cinematic wide shot, travel lifestyle photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0q__XlvHpxKF4cKJ62WdTs4HjJqmP8d89c1oLyWf1LBE7cxU_29rxTmyOMrJ5RwjjP5G9IJdispVJan1oEeSYf7Cf-3J3bHcWWyEzUXdOt3r1pclTT9UIm3ihPlNcIFcERvkkSgLOc_8_WUTEOowhhxZY1ifZsOTzB2Ve5pMdOSvSzLru0mJSwnFysPTBCeMBDoTPZ8KsvoFGXDqIkb_Cj6RL9D2a70vS4wKMLAxxwqMBywpYd_Qyd9DkENmqUM5XjdU5zjLKvmA"/>
+<div class="absolute top-4 left-4 glass-dark px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-yellow-400 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-white font-bold text-xs">4.9</span>
+</div>
+</div>
+<h4 class="font-headline-md text-lg text-primary">Amalfi Coast, Italy</h4>
+<div class="flex items-center justify-between mt-1">
+<span class="text-outline font-body-md">Starting from</span>
+<span class="text-secondary font-bold font-headline-md">$1,100</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Recommended for You (Grid) -->
+<section class="mt-12 px-margin-mobile md:px-margin-desktop">
+<h2 class="font-headline-md text-headline-md text-primary mb-6">Recommended Luxury Stays</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Hotel Card 1 -->
+<div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition-all border border-surface-variant group">
+<div class="relative h-64">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Interior of a luxury hotel suite with floor-to-ceiling windows overlooking a modern city skyline, contemporary minimalist design, warm ambient lighting, high-end furniture, corporate luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5FfLTXR7XiGg7GeXlRm2Q4VVmPPDUwXGJhrJbRcRToCRkkcKv2hrNMkxzxKIN-tsOpyOAe-RghzSS6aw_bO-cZQUiqta90DvkaDy-ECuFEQEmQ1sqVWRtnd1bQRd9CIRHkD5iMhk0i4QbKCdcLCZg65DOmqmOx5ukQs1pWdMd9Nepunm8TsbcnMsblBxGRiFruwaj3t5n5EsxaYXbNY6766FXG2ripRpz2E-K7CsUyC24t4WrbmO3ZwvXh-kwq5vYHVXsxNKLzUk"/>
+<div class="absolute bottom-4 right-4 glass px-4 py-2 rounded-xl">
+<span class="text-secondary font-bold">$450/night</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-xl">The Ritz-Carlton</h3>
+<div class="flex items-center text-yellow-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="text-outline font-body-md flex items-center gap-1 mb-4">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                            Paris, France
+                        </p>
+<div class="flex gap-2 flex-wrap">
+<span class="bg-secondary/10 text-secondary text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tight">Free Cancellation</span>
+<span class="bg-tertiary-fixed-dim/20 text-on-tertiary-fixed-variant text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tight">Breakfast Included</span>
+</div>
+</div>
+</div>
+<!-- Hotel Card 2 -->
+<div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition-all border border-surface-variant group">
+<div class="relative h-64">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A modern infinity pool at a luxury resort overlooking the ocean at dusk, purple and orange sky, reflective water surface, minimalist architectural design, peaceful atmosphere, high-end travel vibes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL5ImNrZYl9D74wmAhwIeAa40B17Wt-UjRV-iV2FKwnEBm1VMCc7KH2bNg8I10rgYPwqUlzyp5Z4Ld41K3aociOp7McFRsXg8pIGzLab3dyaxA4j4BUMW3MgMIyyKfRZRP3iVEdbW3Pmwgud5LlLgDeD8UKP9YgoojTNGra0mvf5j___bwX_K4Uwh7X8ZsyB5I4GUOHMTOkwvn5dqpSzivJQoHOn-QFMPLe1PmDv6sv6BKRkUAAVVxxiYvVHqZZ66gAU574q7m_Xc"/>
+<div class="absolute bottom-4 right-4 glass px-4 py-2 rounded-xl">
+<span class="text-secondary font-bold">$620/night</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-xl">Aman Tokyo</h3>
+<div class="flex items-center text-yellow-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="text-outline font-body-md flex items-center gap-1 mb-4">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                            Tokyo, Japan
+                        </p>
+<div class="flex gap-2 flex-wrap">
+<span class="bg-secondary/10 text-secondary text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tight">Elite Lounge Access</span>
+<span class="bg-tertiary-fixed-dim/20 text-on-tertiary-fixed-variant text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tight">Spa Credits</span>
+</div>
+</div>
+</div>
+<!-- Hotel Card 3 -->
+<div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition-all border border-surface-variant group">
+<div class="relative h-64">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Boutique hotel lobby with velvet furniture, designer lighting, marble floors, art deco influence, stylish and intimate atmosphere, professional interior design photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHIVk5npo0Qm1Brq45Srzzk96ycQasGEAfjv8Q02hS8I2y-1NGkL2ZPajmHHR8zK7tjFqmw30cLQVvvyLtHTC_Ud7WvcPhfzaecros6_K8ING0jT2igMPNuIPDcggVRPTgAUYp_6n7jUoxskoJTVn1lT3I0TbwjEG7mkZijKzLhgW5kjgaNsF1OsjzgFVc3iVJqr2nGFwHpL1i2KZdZqxI9AhhjEdSDNhmWemxbA3gE5fvEWZ_SgMhKQEsZav74vZ60_Aq1H4ZC4k"/>
+<div class="absolute bottom-4 right-4 glass px-4 py-2 rounded-xl">
+<span class="text-secondary font-bold">$380/night</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-xl">The Ned London</h3>
+<div class="flex items-center text-yellow-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="text-outline font-body-md flex items-center gap-1 mb-4">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                            London, UK
+                        </p>
+<div class="flex gap-2 flex-wrap">
+<span class="bg-secondary/10 text-secondary text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tight">Best Value</span>
+<span class="bg-tertiary-fixed-dim/20 text-on-tertiary-fixed-variant text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tight">Roof Bar Access</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Continue Planning Section -->
+<section class="mt-16 mb-24 px-margin-mobile md:px-margin-desktop">
+<h2 class="font-headline-md text-headline-md text-primary mb-6">Continue Planning</h2>
+<div class="bg-surface-container-low rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-8 relative overflow-hidden group">
+<!-- Background decoration -->
+<div class="absolute -bottom-10 -right-10 w-48 h-48 bg-secondary opacity-5 rounded-full blur-3xl"></div>
+<div class="w-full md:w-1/3 aspect-[4/3] rounded-2xl overflow-hidden shadow-md">
+<img class="w-full h-full object-cover" data-alt="A bird's eye view of a luxury yacht sailing through crystal clear azure water, white foam wake, vibrant summer lighting, high-end lifestyle drone photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdWTav1oI3wDeyWRVsk8D3zjcDOi3GW1A1WVyrkcPHhxXjJcACePL39lPOkBWWbA163CvQAT_5SQSiSwySVfCjRtqMYtRYmvUJCYW_YFaMQL3eC47UZjpg5yXnI6yn8c_WSeObHEgf_h6fV1XKZQJl358FvNZySAcYQN0WPDJccDwoKAX4l1EktQ8yDuRK5XcWeu_9ocNLoRLuRKdMIH2tTan544FZdqmTQ-PI-q9mfEGDccUGOzDoMG6SKrLjKIcsmM6EUiyEqCQ"/>
+</div>
+<div class="flex-1 space-y-4">
+<div class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined text-sm">history</span>
+<span class="font-label-sm uppercase tracking-widest">Recently Viewed</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-primary">Mediterranean Cruise: The Grand Odyssey</h3>
+<p class="font-body-md text-on-surface-variant max-w-lg">You left off at the Cabin Selection. There are only 3 premium suites remaining for your selected dates in August.</p>
+<div class="flex items-center gap-6">
+<button class="bg-secondary text-white px-8 py-3 rounded-xl font-bold hover:opacity-90 transition-all shadow-md">Finish Booking</button>
+<button class="text-secondary font-bold hover:underline">See Details</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-3xl bg-surface/80 dark:bg-surface-container-highest/80 backdrop-blur-xl shadow-[0_-4px_20px_0_rgba(0,0,0,0.04)] border-t border-white/10 flex justify-around items-center h-20 pb-safe px-4">
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim font-bold transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary transition-colors transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-sm text-label-sm">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary transition-colors transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="font-label-sm text-label-sm">Bookings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary transition-colors transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-sm text-label-sm">Wishlist</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary transition-colors transition-transform active:scale-90" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple tab switcher for Search Widget
+        function switchTab(tab) {
+            // This would normally handle showing/hiding different input forms
+            console.log('Switching to search tab:', tab);
+            
+            // Interaction visual feedback
+            const buttons = document.querySelectorAll('.flex.border-b button');
+            buttons.forEach(btn => {
+                btn.classList.remove('border-b-2', 'border-secondary', 'text-secondary', 'font-bold');
+                btn.classList.add('text-outline');
+            });
+            
+            const activeBtn = event.currentTarget;
+            activeBtn.classList.add('border-b-2', 'border-secondary', 'text-secondary', 'font-bold');
+            activeBtn.classList.remove('text-outline');
+        }
+
+        // Add a subtle parallax effect or reveal on scroll if desired
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>

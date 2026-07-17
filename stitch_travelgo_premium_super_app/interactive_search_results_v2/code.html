@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en" style=""><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try{
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#27e0a9",
+                    "on-primary": "#ffffff",
+                    "primary-container": "#141a32",
+                    "outline": "#76767e",
+                    "surface-tint": "#575d78",
+                    "on-primary-fixed-variant": "#3f465f",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f3f4f5",
+                    "primary-fixed-dim": "#bfc5e4",
+                    "on-tertiary-fixed": "#002116",
+                    "inverse-primary": "#bfc5e4",
+                    "surface-container-highest": "#e1e3e4",
+                    "tertiary-container": "#002116",
+                    "surface-dim": "#d9dadb",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#46464d",
+                    "surface-bright": "#f8f9fa",
+                    "surface-container-high": "#e7e8e9",
+                    "surface-container": "#edeeef",
+                    "primary-fixed": "#dce1ff",
+                    "on-secondary-container": "#003a5c",
+                    "background": "#f8f9fa",
+                    "secondary-fixed-dim": "#94ccff",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-primary-fixed": "#141a32",
+                    "surface-variant": "#e1e3e4",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#54fdc4",
+                    "secondary-container": "#0da8fd",
+                    "on-surface": "#191c1d",
+                    "on-secondary-fixed": "#001d32",
+                    "outline-variant": "#c6c6ce",
+                    "surface": "#f8f9fa",
+                    "primary": "#000000",
+                    "on-primary-container": "#7c839f",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-container": "#00966f",
+                    "secondary-fixed": "#cde5ff",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#2e3132",
+                    "on-background": "#191c1d",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#00513b",
+                    "tertiary": "#000000",
+                    "secondary": "#006399",
+                    "on-secondary-fixed-variant": "#004b74"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "40px",
+                    "xl": "64px",
+                    "margin-mobile": "16px",
+                    "md": "24px",
+                    "xs": "4px",
+                    "gutter": "20px",
+                    "margin-desktop": "80px",
+                    "base": "8px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    }catch(_e){}</script><meta charset="utf-8"/></head><body class="bg-background text-on-background font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- Top AppBar (Sticky Search Shell) -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-md shadow-sm border-b border-white/10 h-20 flex justify-between items-center px-margin-mobile md:px-margin-desktop"><div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container transition-colors active:scale-95" onclick="window.location.href='{{DATA:SCREEN:SCREEN_12}}'">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div>
+<h1 class="font-headline-md text-[16px] font-bold text-primary">Tokyo, Japan</h1>
+<p class="text-label-sm font-label-sm text-outline">Oct 12 — Oct 18 • 2 Guests</p>
+</div>
+</div>
+<nav class="hidden md:flex items-center gap-lg">
+<button class="text-secondary font-bold font-label-sm hover:opacity-80 transition-opacity">Hotels</button>
+<button class="text-on-surface-variant font-label-sm hover:opacity-80 transition-opacity">Flights</button>
+<button class="text-on-surface-variant font-label-sm hover:opacity-80 transition-opacity">Explore</button>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">tune</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQgUKfC6VjlNSR7tbOQTqlxaOy6PnRtw8S_pxGNOTNOH8YjGqFQIFy5BvRJBqQ82FnXQ5_LAgYrgKlk-PnOYPWh5Cdh_3mad8RvcAb2_79HP6bXOJyRR7d9rOVjHQJtwyX25U1cvSTLH4dYFPCXVDgkwKhm5eWW1YxeU9_hC_ZWHL4oxBHXjjsM2_3bogA7m7voBdsKTBu7eKVMGzjswSWxjNtDWmQtRErRwWOqMhPtY5QDt2wzRV0bMRR4K-xJUGhXtgspdmAUs4"/>
+</div>
+</div></header>
+<main class="pt-24 pb-32 min-h-screen">
+<!-- Quick Filters -->
+<section class="px-margin-mobile md:px-margin-desktop py-4 sticky top-20 bg-background/95 backdrop-blur-sm z-40">
+<div class="flex gap-sm overflow-x-auto pb-2 no-scrollbar">
+<button class="px-6 py-2 rounded-full bg-primary text-on-primary text-label-sm font-label-sm whitespace-nowrap active:scale-95 transition-transform">Price Range</button>
+<button class="px-6 py-2 rounded-full border border-outline-variant text-on-surface text-label-sm font-label-sm whitespace-nowrap hover:bg-surface-container transition-colors">Star Rating</button>
+<button class="px-6 py-2 rounded-full border border-outline-variant text-on-surface text-label-sm font-label-sm whitespace-nowrap hover:bg-surface-container transition-colors">Free Cancellation</button>
+<button class="px-6 py-2 rounded-full border border-outline-variant text-on-surface text-label-sm font-label-sm whitespace-nowrap hover:bg-surface-container transition-colors">Breakfast Included</button>
+<button class="px-6 py-2 rounded-full border border-outline-variant text-on-surface text-label-sm font-label-sm whitespace-nowrap hover:bg-surface-container transition-colors">Spa &amp; Wellness</button>
+</div>
+</section>
+<!-- Results Grid -->
+<div class="px-margin-mobile md:px-margin-desktop mt-base grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-lg max-w-[1440px] mx-auto">
+<!-- Hotel Card 1: Aman Tokyo -->
+<div class="hotel-card-enter relative group rounded-xl overflow-hidden shadow-sm cursor-pointer hover:shadow-lg active:scale-[0.98] transition-all" onclick="window.location.href='{{DATA:SCREEN:SCREEN_9}}'" style="animation-delay: 0.1s;">
+<div class="aspect-[16/10] w-full relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A wide-angle, high-resolution photograph of the Aman Tokyo lobby at sunset, featuring soaring ceilings and minimalist Japanese architecture with floor-to-ceiling windows overlooking the Tokyo skyline. The lighting is golden and ethereal, casting long shadows across the dark basalt stone floors. The mood is one of profound serenity and world-class luxury, with a color palette of deep blacks, charcoal grays, and warm amber glows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCGykj2xVcZpUR3R_G1BMC9wVAW1Q8lZgaHctvbeIOK6qhN8sSMdj4Z2t3Dk2h0F3rLfwS82mPKWGzbger_KqF-w-NVI79zokpVBFEZobTx9HcVldUAbMaky626xF8ckKG03FlUxdK3KSvy2oK5zFilp8fkRl1x0jtmj1ZCuYJXz8AGlETlPv7VvZq1MOSQW5t5sHTZOksh_v1mKSDMNs-9Vi5IOarnYwt7efA5yqdC2Lxdpztpnv2qS1s8jftah1lECQaIoRKvc8"/>
+<!-- Glassmorphism Badges -->
+<div class="absolute top-4 left-4 flex gap-2">
+<div class="glass-card px-3 py-1 rounded-full text-label-sm font-label-sm text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                            5.0
+                        </div>
+<div class="glass-card px-3 py-1 rounded-full text-label-sm font-label-sm text-secondary">
+                            Exceptional
+                        </div>
+</div>
+<button class="absolute top-4 right-4 glass-card p-2 rounded-full text-error active:scale-95" onclick="event.stopPropagation(); this.classList.toggle('text-error'); this.classList.toggle('text-on-surface-variant'); const icon = this.querySelector('.material-symbols-outlined'); icon.style.fontVariationSettings = icon.style.fontVariationSettings.includes('FILL\' 1') ? &quot;'FILL' 0&quot; : &quot;'FILL' 1&quot;;">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<!-- Price Glass Tray -->
+<div class="absolute bottom-0 w-full glass-tray p-6 text-white flex justify-between items-end">
+<div>
+<h2 class="font-headline-md text-headline-md font-bold">Aman Tokyo</h2>
+<p class="text-label-sm opacity-90 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                                Otemachi, Chiyoda City
+                            </p>
+</div>
+<div class="text-right">
+<span class="block text-label-sm opacity-70">Starting from</span>
+<span class="font-headline-md text-headline-md font-bold">$1,450</span>
+<span class="text-label-sm opacity-70">/night</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Hotel Card 2: Ritz-Carlton -->
+<div class="hotel-card-enter relative group rounded-xl overflow-hidden shadow-sm cursor-pointer hover:shadow-lg active:scale-[0.98] transition-all" onclick="window.location.href='{{DATA:SCREEN:SCREEN_9}}'" style="animation-delay: 0.2s;">
+<div class="aspect-[16/10] w-full relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A luxurious suite at the Ritz-Carlton Tokyo, showcasing elegant contemporary interior design with rich wood paneling and plush fabrics. Huge windows reveal a breathtaking night view of the Tokyo Tower and glowing city lights. The atmosphere is sophisticated and celebratory, with premium lighting accenting the refined textures. The color palette uses deep mahoganies, soft creams, and the vibrant reds and oranges of the distant city traffic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuVTovq-SoGG8Z6QOEwiJiCfw5nO3rAssGQ38MTO7aXYqNlpoLehhpJhOeLXd_8sfAI9ePRKb8DXFViU0jUcPXFCAj9sFNYzBjuIq9jzW21mPccLqBRrebQiijcUNa1wivuejC6ML_mzhIyiLI6AUHbAt0UpcilV4TyEMQpXv_WfhlFQr8IxRvHHIXF6zPHJ7TXhLnGV0BcCud-PRVqUTrjXVvHOUvEE_CNsgFJpS48uHAvtAsmpo3fme99sXRH6K18hgQu7w0qSE"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<div class="glass-card px-3 py-1 rounded-full text-label-sm font-label-sm text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                            4.9
+                        </div>
+<div class="glass-card px-3 py-1 rounded-full text-label-sm font-label-sm text-secondary">
+                            Top Rated
+                        </div>
+</div>
+<button class="absolute top-4 right-4 glass-card p-2 rounded-full text-on-surface-variant active:scale-95" onclick="event.stopPropagation(); this.classList.toggle('text-error'); this.classList.toggle('text-on-surface-variant'); const icon = this.querySelector('.material-symbols-outlined'); icon.style.fontVariationSettings = icon.style.fontVariationSettings.includes('FILL\' 1') ? &quot;'FILL' 0&quot; : &quot;'FILL' 1&quot;;">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<div class="absolute bottom-0 w-full glass-tray p-6 text-white flex justify-between items-end">
+<div>
+<h2 class="font-headline-md text-headline-md font-bold">The Ritz-Carlton</h2>
+<p class="text-label-sm opacity-90 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                                Akasaka, Minato City
+                            </p>
+</div>
+<div class="text-right">
+<span class="block text-label-sm opacity-70">Starting from</span>
+<span class="font-headline-md text-headline-md font-bold">$980</span>
+<span class="text-label-sm opacity-70">/night</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Hotel Card 3: Park Hyatt -->
+<div class="hotel-card-enter relative group rounded-xl overflow-hidden shadow-sm cursor-pointer hover:shadow-lg active:scale-[0.98] transition-all" onclick="window.location.href='{{DATA:SCREEN:SCREEN_9}}'" style="animation-delay: 0.3s;">
+<div class="aspect-[16/10] w-full relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="The iconic New York Bar at the Park Hyatt Tokyo, featuring a high-end jazz club atmosphere with tall glass windows looking out over a sprawling metropolis at twilight. Dim, moody lighting creates an intimate and exclusive feel. The architecture is a blend of steel, glass, and warm wood. The overall style is timelessly modern and corporate, dominated by cool blues of the twilight sky and warm candle-lit interiors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTh0GrWxuEE4Jf0vm4IzheTuPVZvo_5vb0wHb5I1tfT4jTAtggDbONGagVXEt8hKNRxvdHCKaoc83IZztxanwgOS34fNZQ5rexNSpDCziPtabofuBc2gSHCtUmrJvHVMso3YCDUKGG6hFqjwNKtrFAz4nhJTODrUl7HtPXPu7Gs6gbsiLcMcwq3cklbwr2j-lqfu0qtRjGDvGnTHMmSFVXKg3h1twIdBXG7CdrMnZ9aOrykrj-j_Tfez2vXyGvzW3efLJFVH2Mrqo"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<div class="glass-card px-3 py-1 rounded-full text-label-sm font-label-sm text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                            4.8
+                        </div>
+<div class="glass-card px-3 py-1 rounded-full text-label-sm font-label-sm text-secondary">
+                            Popular
+                        </div>
+</div>
+<button class="absolute top-4 right-4 glass-card p-2 rounded-full text-on-surface-variant active:scale-95" onclick="event.stopPropagation(); this.classList.toggle('text-error'); this.classList.toggle('text-on-surface-variant'); const icon = this.querySelector('.material-symbols-outlined'); icon.style.fontVariationSettings = icon.style.fontVariationSettings.includes('FILL\' 1') ? &quot;'FILL' 0&quot; : &quot;'FILL' 1&quot;;">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<div class="absolute bottom-0 w-full glass-tray p-6 text-white flex justify-between items-end">
+<div>
+<h2 class="font-headline-md text-headline-md font-bold">Park Hyatt Tokyo</h2>
+<p class="text-label-sm opacity-90 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                                Nishi-Shinjuku
+                            </p>
+</div>
+<div class="text-right">
+<span class="block text-label-sm opacity-70">Starting from</span>
+<span class="font-headline-md text-headline-md font-bold">$820</span>
+<span class="text-label-sm opacity-70">/night</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Hotel Card 4: Hoshinoya -->
+<div class="hotel-card-enter relative group rounded-xl overflow-hidden shadow-sm cursor-pointer hover:shadow-lg active:scale-[0.98] transition-all" onclick="window.location.href='{{DATA:SCREEN:SCREEN_9}}'" style="animation-delay: 0.4s;">
+<div class="aspect-[16/10] w-full relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A serene traditional-modern Ryokan hallway at Hoshinoya Tokyo, with tatami flooring and intricate wooden lattice-work patterns. Soft, diffused lighting creates a zen-like atmosphere of quiet luxury. The composition is linear and symmetrical, emphasizing the calm efficiency of Japanese hospitality. The color palette is organic and earthy, featuring natural wood tones, soft beiges, and subtle hints of charcoal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAazejkI1swdAlFSPYzvFsQp91MAbmfWCjtNZLGpjReUM5qmhjrUCWWchF3U8kelZVguKwshSNOP5Lgsv2EEs_gcC5_6lZFs962Dcgyy_1WAW3CpgymCvSF78dXMen_4pPzrGFTqyPX9uHnmN045eZFjjVQfVp519G-zqDf3Z_Lx00BvpMNI7EjE3ucBKNqVNDJSvf3UE-3mjOqcmLo_HoYrszSw1TBHbXDsv4K8LAnr1TrBnpkxF8PGMb8pny47bwhS2aaQwT-99s"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<div class="glass-card px-3 py-1 rounded-full text-label-sm font-label-sm text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                            4.9
+                        </div>
+<div class="glass-card px-3 py-1 rounded-full text-label-sm font-label-sm text-secondary">
+                            Unique Stay
+                        </div>
+</div>
+<button class="absolute top-4 right-4 glass-card p-2 rounded-full text-on-surface-variant active:scale-95" onclick="event.stopPropagation(); this.classList.toggle('text-error'); this.classList.toggle('text-on-surface-variant'); const icon = this.querySelector('.material-symbols-outlined'); icon.style.fontVariationSettings = icon.style.fontVariationSettings.includes('FILL\' 1') ? &quot;'FILL' 0&quot; : &quot;'FILL' 1&quot;;">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<div class="absolute bottom-0 w-full glass-tray p-6 text-white flex justify-between items-end">
+<div>
+<h2 class="font-headline-md text-headline-md font-bold">Hoshinoya Tokyo</h2>
+<p class="text-label-sm opacity-90 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                                Marunouchi
+                            </p>
+</div>
+<div class="text-right">
+<span class="block text-label-sm opacity-70">Starting from</span>
+<span class="font-headline-md text-headline-md font-bold">$1,100</span>
+<span class="text-label-sm opacity-70">/night</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Map Button -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-40 mb-safe">
+<button class="flex items-center gap-2 bg-primary text-on-primary px-8 py-3 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-all font-bold">
+<span class="material-symbols-outlined">map</span>
+            Map View
+        </button>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface/80 dark:bg-surface-container-highest/80 backdrop-blur-xl border-t border-white/10 shadow-[0_-4px_20px_0_rgba(0,0,0,0.04)] h-20 pb-safe px-4 flex justify-around items-center"><a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary transition-transform active:scale-95" href="{{DATA:SCREEN:SCREEN_12}}">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim font-bold transition-transform active:scale-95" href="{{DATA:SCREEN:SCREEN_12}}">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="font-label-sm text-label-sm">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="font-label-sm text-label-sm">Bookings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-sm text-label-sm">Wishlist</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a></nav>
+<script>
+        // Simple scroll interaction for the header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+                header.classList.remove('shadow-sm');
+            } else {
+                header.classList.remove('shadow-md');
+                header.classList.add('shadow-sm');
+            }
+        });
+
+        // Add staggered animation delay to cards dynamically if needed
+        const cards = document.querySelectorAll('.hotel-card-enter');
+        cards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.15}s`;
+        });
+    </script>
+</body></html>

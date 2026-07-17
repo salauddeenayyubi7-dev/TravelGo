@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Maldives Escape | TravelGo Luxury</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .parallax-hero {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#54fdc4",
+                        "surface": "#f8f9fa",
+                        "on-primary-container": "#7c839f",
+                        "surface-tint": "#575d78",
+                        "secondary": "#006399",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#003a5c",
+                        "secondary-fixed-dim": "#94ccff",
+                        "inverse-surface": "#2e3132",
+                        "tertiary-container": "#002116",
+                        "primary-container": "#141a32",
+                        "on-tertiary-fixed-variant": "#00513b",
+                        "on-primary-fixed-variant": "#3f465f",
+                        "secondary-fixed": "#cde5ff",
+                        "on-surface": "#191c1d",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e1e3e4",
+                        "primary-fixed-dim": "#bfc5e4",
+                        "surface-dim": "#d9dadb",
+                        "inverse-on-surface": "#f0f1f2",
+                        "primary-fixed": "#dce1ff",
+                        "surface-container-low": "#f3f4f5",
+                        "on-secondary-fixed": "#001d32",
+                        "on-secondary-fixed-variant": "#004b74",
+                        "on-surface-variant": "#46464d",
+                        "inverse-primary": "#bfc5e4",
+                        "on-tertiary-fixed": "#002116",
+                        "outline-variant": "#c6c6ce",
+                        "on-primary-fixed": "#141a32",
+                        "primary": "#000000",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#000000",
+                        "surface-bright": "#f8f9fa",
+                        "surface-container": "#edeeef",
+                        "on-tertiary-container": "#00966f",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e1e3e4",
+                        "outline": "#76767e",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#0da8fd",
+                        "tertiary-fixed-dim": "#27e0a9",
+                        "background": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "surface-container-high": "#e7e8e9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "gutter": "20px",
+                        "xs": "4px",
+                        "base": "8px",
+                        "margin-mobile": "16px",
+                        "xl": "64px",
+                        "margin-desktop": "80px",
+                        "lg": "40px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- Top Navigation Anchor (Task-Focused: Suppressed standard nav to prioritize Content Canvas) -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-md shadow-sm border-b border-white/10 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20">
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container transition-colors" onclick="window.history.back()">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">TravelGo</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity">share</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity">favorite</button>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="relative h-[795px] w-full overflow-hidden">
+<div class="absolute inset-0 parallax-hero" data-alt="A breathtaking, cinematic low-angle shot of a luxury overwater villa in the Maldives at sunset. The sky is a vibrant gradient of deep oranges and soft purples, reflecting perfectly off the crystal-clear turquoise ocean water. Gentle ripples move across the surface. The architecture of the villa is modern yet sustainable, with wooden accents and expansive glass windows. The lighting is warm and inviting, suggesting a peaceful, premium retreat atmosphere. High-end lifestyle travel photography style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBoUw1oQx4Kuc9vm7cnhlkehCFOxAZq9Tz7hp-BODr5lZ_bnzE-gqq_c5FxTttfKEIg28iz8atcuwwPa039rotJq7LrdFtB0XQ90md4erb4bllW9uaY-BkGffUbG7tMGWiSeiEwnlUI-7Ye3mKl6hrzSIxEZZDmV8X73RfII5G4NJ9k1Mz_wqZl1-RnGGD6zUYmzcqHtRtJTpY-x8bn5JpW2me1oMheun3Wjv65YdrrzVrr3oEqBSbChrcJrQIW8IGnwOxcM1-D4R8')">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20"></div>
+<div class="absolute bottom-xl left-margin-mobile md:left-margin-desktop max-w-2xl text-white">
+<span class="inline-block px-4 py-1 rounded-full glass-card text-label-sm font-label-sm uppercase tracking-widest mb-4">Limited Availability</span>
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-4">Maldives Escape: Turquoise Serenity</h2>
+<div class="flex items-center gap-6 text-body-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined">calendar_today</span>
+<span>7 Days, 6 Nights</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined">location_on</span>
+<span>North Malé Atoll</span>
+</div>
+</div>
+</div>
+<!-- Concierge FAB -->
+<button class="fixed bottom-32 right-margin-mobile md:right-margin-desktop z-40 bg-primary text-on-primary h-16 w-16 md:h-20 md:w-20 rounded-full shadow-2xl flex flex-col items-center justify-center hover:scale-105 active:scale-95 transition-all group overflow-hidden">
+<span class="material-symbols-outlined text-2xl md:text-3xl mb-0.5">support_agent</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter opacity-0 group-hover:opacity-100 transition-opacity duration-300">Concierge</span>
+</button>
+</section>
+<!-- Main Content Grid -->
+<main class="relative z-10 px-margin-mobile md:px-margin-desktop pb-xl -mt-20">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Itinerary and Details -->
+<div class="lg:col-span-8 space-y-xl">
+<!-- Overview Card -->
+<div class="bg-surface-container-lowest p-8 md:p-12 rounded-3xl shadow-sm border border-outline-variant/30">
+<h3 class="font-headline-lg text-headline-lg mb-6">Redefining Tropical Luxury</h3>
+<p class="text-on-surface-variant text-body-lg leading-relaxed mb-8">
+                        Experience a sanctuary where the horizon has no end. Our curated Maldives Escape combines the thrill of ocean exploration with the profound stillness of private island living. From your overwater villa to starlit dinners on a private sandbank, every detail is engineered for frictionless human connection and deep relaxation.
+                    </p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="flex flex-col items-center p-4 bg-surface-container rounded-2xl border border-outline-variant/20">
+<span class="material-symbols-outlined text-secondary text-3xl mb-2">flight_takeoff</span>
+<span class="text-label-sm font-label-sm text-center">Business Class Transfers</span>
+</div>
+<div class="flex flex-col items-center p-4 bg-surface-container rounded-2xl border border-outline-variant/20">
+<span class="material-symbols-outlined text-secondary text-3xl mb-2">restaurant</span>
+<span class="text-label-sm font-label-sm text-center">Michelin Star Dining</span>
+</div>
+<div class="flex flex-col items-center p-4 bg-surface-container rounded-2xl border border-outline-variant/20">
+<span class="material-symbols-outlined text-secondary text-3xl mb-2">spa</span>
+<span class="text-label-sm font-label-sm text-center">Unlimited Spa Rituals</span>
+</div>
+<div class="flex flex-col items-center p-4 bg-surface-container rounded-2xl border border-outline-variant/20">
+<span class="material-symbols-outlined text-secondary text-3xl mb-2">set_meal</span>
+<span class="text-label-sm font-label-sm text-center">Private Chef Access</span>
+</div>
+</div>
+</div>
+<!-- Visual Itinerary -->
+<div>
+<h3 class="font-headline-lg text-headline-lg mb-8">The Journey</h3>
+<div class="space-y-4">
+<!-- Day 1 -->
+<details class="group bg-surface-container-low rounded-3xl border border-outline-variant/20 overflow-hidden" open="">
+<summary class="flex items-center justify-between p-6 md:p-8 cursor-pointer list-none">
+<div class="flex items-center gap-6">
+<span class="w-12 h-12 flex items-center justify-center rounded-full bg-primary text-white font-bold">01</span>
+<div>
+<h4 class="font-headline-md text-headline-md">Arrival &amp; Island Welcome</h4>
+<p class="text-on-surface-variant text-label-sm">Seaplane transfer and sunset cocktails</p>
+</div>
+</div>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-6 pb-8 md:px-24 md:pb-12 text-on-surface-variant">
+<div class="w-full h-48 rounded-2xl mb-6 bg-cover bg-center" data-alt="A luxury seaplane docking at a wooden jetty in the middle of a vibrant turquoise lagoon. Palm trees sway in the background under a clear azure sky. The water is so clear that coral formations are visible beneath the surface. Bright, high-key lighting, professional aerial travel photography." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDi9MZCa_QPwvCmuR9BB74JaoN-MnxnaAiXJjZ93HWPPIvFOiBKfrydUL_pTvI4OQafBQVuBNNDfBEtRdBZkjaujJJDHigPy1DXrxUDuTOrTPXeHWGF4fy7yxs3O5XDEeSK4JELgI8WnzsWNgz5Ua-oXLgcO9WZCRlMAbwuc10ZlO7rlw2L_lB0WB6ao2PVSf1AXFOOd-aTFVcE9Yy5eYmkze2VYwpkjWJKTwdnhBr7-7_x9ScSdwlz8epJ59BR8XYQAV_D_EyGjyM')"></div>
+<p class="text-body-md leading-relaxed">
+                                    Your journey begins with a scenic 45-minute seaplane flight over the coral atolls. Upon arrival, your private host will welcome you to the resort with a signature cocktail reception on the villa deck as the sun begins its descent.
+                                </p>
+</div>
+</details>
+<!-- Day 2 -->
+<details class="group bg-surface-container-low rounded-3xl border border-outline-variant/20 overflow-hidden">
+<summary class="flex items-center justify-between p-6 md:p-8 cursor-pointer list-none">
+<div class="flex items-center gap-6">
+<span class="w-12 h-12 flex items-center justify-center rounded-full bg-outline-variant text-on-surface font-bold">02</span>
+<div>
+<h4 class="font-headline-md text-headline-md">Coral Discovery</h4>
+<p class="text-on-surface-variant text-label-sm">Guided reef snorkeling and marine conservation</p>
+</div>
+</div>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-6 pb-8 md:px-24 md:pb-12 text-on-surface-variant">
+<p class="text-body-md leading-relaxed">
+                                    Dive into one of the world's most vibrant ecosystems. Join our resident marine biologist for a private snorkeling tour of the house reef, followed by a personalized coral adoption ceremony to leave your mark on the Maldives.
+                                </p>
+</div>
+</details>
+<!-- Day 3 -->
+<details class="group bg-surface-container-low rounded-3xl border border-outline-variant/20 overflow-hidden">
+<summary class="flex items-center justify-between p-6 md:p-8 cursor-pointer list-none">
+<div class="flex items-center gap-6">
+<span class="w-12 h-12 flex items-center justify-center rounded-full bg-outline-variant text-on-surface font-bold">03</span>
+<div>
+<h4 class="font-headline-md text-headline-md">The Sandbank Escape</h4>
+<p class="text-on-surface-variant text-label-sm">Private picnic and castaway experience</p>
+</div>
+</div>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-6 pb-8 md:px-24 md:pb-12 text-on-surface-variant">
+<p class="text-body-md leading-relaxed">
+                                    Spend a day in complete isolation on a pristine white sandbank. A gourmet picnic will be laid out by our culinary team, featuring fresh seafood and chilled champagne, before we leave you to enjoy the silence of the Indian Ocean.
+                                </p>
+</div>
+</details>
+</div>
+</div>
+<!-- Gallery Grid -->
+<div>
+<h3 class="font-headline-lg text-headline-lg mb-8">Atmosphere</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[200px]">
+<div class="col-span-2 row-span-2 rounded-3xl overflow-hidden relative group cursor-zoom-in">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="An expansive aerial view of a cluster of luxury overwater villas arranged in a circular formation in the Maldives. The deep blue of the outer ocean contrasts with the glowing turquoise of the shallow lagoon. The lighting is crisp, midday tropical sun. Minimalist, high-end travel aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCpsaL5J39QdMGVRqHpiSCv4d7D-U1fLyXZH2-mjCGZAcRCobIfrX87mBlbojCEAl-Fo5sU0nrFwjYH8LEXjSJG-busmwhrC1fTLMfw6Qc8PSeDzm1PGlstTqzvXRNy2R_rrAb1Xs9JnhIrVkN8xhwCxyXsRQnmr2hpDxYpWg3alpehgHLUhryCIIV6xGsuLNTsjMI86K4mpB2S6lIgMWVS3PUXN6yFyYAzwG788josR_gudlSEEAJmlTUhjsd85EF0blpohU1FpRg')"></div>
+<div class="absolute bottom-4 left-4 glass-card px-4 py-2 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="text-label-sm font-label-sm">The Lagoon</span>
+</div>
+</div>
+<div class="rounded-3xl overflow-hidden relative group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A close-up shot of a gourmet breakfast spread served on a floating tray in a private infinity pool. Fresh exotic fruits, pastries, and orange juice. The pool water merges seamlessly with the ocean in the background. Soft morning light, luxury resort vibe." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDuk2O4hJJD3e3H-SITjbb0HxY9bEFrin6HznOEsUSZ8BaPLw6i9bGOpKtVR9561388ZwXDC49aHNXLDAjNNjwyWPMG96soVMhWYG8LlCI-8XUQJ6W0U8lzYdZ-TyVKe1hQMEcspK5O2KQqrz5dvcyja2Y-7AokKpXe9HXz-qdUI9Oo7IYD7U2tCg1YUrkZpfS6x3wkSKyhvmiNGBysV7J8lKQaOKMnNPvg5mmno1uwNaOzQtBKr_fOEpa_BP1GNTe4hi2ua8N-sVU')"></div>
+</div>
+<div class="rounded-3xl overflow-hidden relative group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A luxurious bedroom interior of an overwater villa. Floor-to-ceiling glass doors open to a wooden deck. The decor is minimalist and organic, with light wood, white linens, and soft blue accents. Evening lighting with warm ambient glows." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBlFyJP052EOL8XmIogdbJOplI4LI5blIVat4VYTxozi6kt9T-Xbe-B4hmsP8keFx51C5F016GVUFssKDNPUQc8SAF37dBe50tOh4rWpsUmqMeBo0WRY8Ky3On2V-3zX0T1kDqFQFlgB2eP38trHhsoJoM4uf_IVx8uWlIJzYCHg6tvLrkVsS_LrEQiZQ6RlxdWR1StVE29wpZsR-MgpTfJrw5PePXehM1mx2DigVmSWwIXg5DDCwLuf_yApM8wbTHMofK1QjkyW6c')"></div>
+</div>
+<div class="col-span-2 rounded-3xl overflow-hidden relative group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A private dinner table set on a white sandy beach under a clear starry night. A small bonfire flickers nearby. The table is lit by soft lanterns and candles. The mood is incredibly romantic and exclusive. Low-key, moody lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAbGsgvOt1iz8w8P_rBDkxDxgoCRJUurbMyOTjEpvnjQ659briOzg-VgQqBp_Nh1kwNngFx-HRwVlVQpRSG-VaI-4ezES7OIBubx_e3ijMgqAm2X6nXNdQ9pSt3LgV3H5G9lx7JONTLPwFJADiCm7tvgLJD4xROUQgA_Bj87ay2eO5Ls6g2wX4ZRnwWj0v7sO_Rvyz_EcAX5jivcIYFdcOmAjkBFUpdtOPe3F4SQ7PeUtAHgR26lz-RtcqUPWGATeutJoLnnLlXz-M')"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Contextual Info & Social Proof -->
+<div class="lg:col-span-4 space-y-md">
+<div class="sticky top-24 space-y-md">
+<!-- Trust & Social Proof -->
+<div class="bg-surface-container-high p-6 rounded-3xl border border-outline-variant/30">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold">4.9/5</span>
+<span class="text-on-surface-variant text-label-sm">(124 Traveler Reviews)</span>
+</div>
+<p class="italic text-on-surface-variant text-body-md mb-4">
+                            "The most frictionless experience I've had. The concierge FAB was a lifesaver when we wanted to change our snorkeling time last minute."
+                        </p>
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-slate-300"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-slate-400"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-slate-500"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface flex items-center justify-center bg-primary text-[10px] text-white font-bold">+12</div>
+</div>
+</div>
+<!-- Included Luxury -->
+<div class="bg-surface-container-lowest p-6 rounded-3xl shadow-sm border border-outline-variant/30">
+<h4 class="font-label-sm font-label-sm uppercase tracking-widest text-on-surface-variant mb-6">Package Highlights</h4>
+<ul class="space-y-4">
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1">verified</span>
+<div>
+<p class="font-bold text-body-md">Personal Villa Host</p>
+<p class="text-on-surface-variant text-label-sm">24/7 dedicated assistance via the app</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1">eco</span>
+<div>
+<p class="font-bold text-body-md">Carbon Neutral Journey</p>
+<p class="text-on-surface-variant text-label-sm">Offsetting included for all flights &amp; boat transfers</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1">wifi</span>
+<div>
+<p class="font-bold text-body-md">Ultra-Speed Satellite Internet</p>
+<p class="text-on-surface-variant text-label-sm">Stay connected even in the middle of the ocean</p>
+</div>
+</li>
+</ul>
+</div>
+<!-- Map/Location -->
+<div class="h-48 rounded-3xl overflow-hidden border border-outline-variant/30 relative">
+<div class="absolute inset-0" data-alt="A stylized minimalist map of the Maldives archipelago. Dark blue ocean background with light turquoise outlines of the atolls. A glowing marker indicates the resort's location in the North Malé Atoll. Premium UI map design." data-location="Maldives" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDY9zTFt8oJIYkguyExydsoni07AjEcoHdpCMapZsMH3YppaDJzLqTTSFz-MilpyecVTopX2-eniHDy9t6_K5rDzSGVf7lDAJoO0Dz94aH0qYag-ti3V7MYiKJbmrObR9akz-bM8bLSMPcexuTgalJ5JccbDoyaZOGn8F4gmb2bx_invo0seGeQ4wpGSz84AtBgiktDo5k9CQLpAlkAwMVSmJtRRjOzq0nvoRBKqeemf7c_IMMXIvfsrzEgcEl7T6b_GFyC3aAcoEs')"></div>
+<div class="absolute bottom-4 right-4 glass-card px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">Live Location</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Booking Sticky Bar -->
+<section class="fixed bottom-0 left-0 w-full z-[60] bg-surface/90 backdrop-blur-xl border-t border-outline-variant/20 shadow-[0_-4px_20px_0_rgba(0,0,0,0.08)] px-margin-mobile md:px-margin-desktop py-4 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-6">
+<div class="flex flex-col">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-widest">Total Package</span>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-headline-lg font-bold">$12,450</span>
+<span class="text-on-surface-variant text-label-sm">/ 2 Guests</span>
+</div>
+</div>
+<div class="hidden md:flex items-center gap-4 border-l border-outline-variant/30 pl-6">
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Flights</span>
+<span class="text-label-sm font-bold text-secondary">Included</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Fare Lock</span>
+<span class="text-label-sm font-bold text-tertiary-container bg-tertiary-fixed px-2 py-0.5 rounded-full">Active</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 w-full md:w-auto">
+<button class="flex-1 md:flex-none px-8 py-4 bg-surface-container text-on-surface font-bold rounded-2xl hover:bg-surface-container-high transition-all active:scale-95">
+                Save Draft
+            </button>
+<button class="flex-1 md:flex-none px-12 py-4 bg-primary text-on-primary font-bold rounded-2xl shadow-lg shadow-primary/20 hover:opacity-90 transition-all active:scale-95">
+                Confirm Booking
+            </button>
+</div>
+</section>
+<!-- Micro-interaction Scripts -->
+<script>
+        // Simple parallax effect for the hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.parallax-hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.4}px)`;
+            }
+        });
+
+        // Expand/Collapse sound/feedback placeholder
+        document.querySelectorAll('details').forEach(detail => {
+            detail.addEventListener('toggle', () => {
+                if (detail.open) {
+                    // Logic for scroll to item if needed
+                }
+            });
+        });
+    </script>
+</body></html>

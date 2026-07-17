@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TravelGo - Flight Search Results</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#54fdc4",
+                    "surface": "#f8f9fa",
+                    "on-primary-container": "#7c839f",
+                    "surface-tint": "#575d78",
+                    "secondary": "#006399",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#003a5c",
+                    "secondary-fixed-dim": "#94ccff",
+                    "inverse-surface": "#2e3132",
+                    "tertiary-container": "#002116",
+                    "primary-container": "#141a32",
+                    "on-tertiary-fixed-variant": "#00513b",
+                    "on-primary-fixed-variant": "#3f465f",
+                    "secondary-fixed": "#cde5ff",
+                    "on-surface": "#191c1d",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#e1e3e4",
+                    "primary-fixed-dim": "#bfc5e4",
+                    "surface-dim": "#d9dadb",
+                    "inverse-on-surface": "#f0f1f2",
+                    "primary-fixed": "#dce1ff",
+                    "surface-container-low": "#f3f4f5",
+                    "on-secondary-fixed": "#001d32",
+                    "on-secondary-fixed-variant": "#004b74",
+                    "on-surface-variant": "#46464d",
+                    "inverse-primary": "#bfc5e4",
+                    "on-tertiary-fixed": "#002116",
+                    "outline-variant": "#c6c6ce",
+                    "on-primary-fixed": "#141a32",
+                    "primary": "#000000",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#000000",
+                    "surface-bright": "#f8f9fa",
+                    "surface-container": "#edeeef",
+                    "on-tertiary-container": "#00966f",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-container-highest": "#e1e3e4",
+                    "outline": "#76767e",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#0da8fd",
+                    "tertiary-fixed-dim": "#27e0a9",
+                    "background": "#f8f9fa",
+                    "on-background": "#191c1d",
+                    "surface-container-high": "#e7e8e9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "gutter": "20px",
+                    "xs": "4px",
+                    "base": "8px",
+                    "margin-mobile": "16px",
+                    "xl": "64px",
+                    "margin-desktop": "80px",
+                    "lg": "40px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "display-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .glass {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .glass-dark {
+        background: rgba(20, 26, 50, 0.85);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        height: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(0, 99, 153, 0.2);
+        border-radius: 10px;
+      }
+      .active-date {
+        box-shadow: 0 4px 20px 0 rgba(0, 99, 153, 0.15);
+      }
+      @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-5px); }
+        100% { transform: translateY(0px); }
+      }
+      .floating-ui { animation: float 4s ease-in-out infinite; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-md text-on-surface overflow-x-hidden">
+<!-- Top Navigation Anchor (Shared Component) -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-md border-b border-white/10 shadow-sm flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary-fixed-dim">TravelGo</h1>
+</div>
+<div class="hidden md:flex items-center gap-xl text-on-surface-variant font-label-sm uppercase tracking-widest">
+<a class="hover:opacity-80 transition-opacity active:scale-95 transition-transform text-secondary font-bold" href="#">Flights</a>
+<a class="hover:opacity-80 transition-opacity active:scale-95 transition-transform" href="#">Hotels</a>
+<a class="hover:opacity-80 transition-opacity active:scale-95 transition-transform" href="#">Trips</a>
+<a class="hover:opacity-80 transition-opacity active:scale-95 transition-transform" href="#">Explore</a>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant hover:opacity-80 transition-opacity cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="A professional and sleek portrait of a young traveler, high-end photography with soft studio lighting and a clean bokeh background, perfectly capturing a modern luxury lifestyle aesthetic in line with the premium corporate design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVqKysJvJ51aXhXjvBjZ41S6nleK_UiTbc6Z3MetYy6TW2BtrMPiAinm7DMLUrkSOgxsBbqs_sIdxEePoKgAUgFWo2frOP4ll75FJzEXg1jFg9FZzhFpfsY6-uXhBEzhd7HI7i8OmbhiEF48L8dauUP_0zhN8cQZ-7juFJUfXbaKVaff675ehheqDjHXkS9PFe_QDNyLhgsLgEToqBWmHm2k6BLm3k6UT1VuQxBpjYFS2ENg--GmZ4lilQJsNVrL1_3bX-C3fCJhc"/>
+</div>
+</header>
+<main class="mt-20 pb-40">
+<!-- Sticky Search Summary & Matrix -->
+<section class="sticky top-20 z-40 glass border-b border-outline-variant/30 px-margin-mobile md:px-margin-desktop py-base">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-md mb-base">
+<div class="flex items-center gap-md">
+<div class="p-base rounded-xl bg-secondary-fixed/30 border border-secondary-fixed">
+<span class="material-symbols-outlined text-secondary">flight_takeoff</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md font-bold text-primary">TYO → SFO</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Oct 12 - Oct 18 • 1 Traveler • Business Class</p>
+</div>
+</div>
+<button class="px-md py-base rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label-sm hover:bg-surface-variant transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">edit</span> Modify Search
+                    </button>
+</div>
+<!-- Price Matrix Slider -->
+<div class="flex gap-base overflow-x-auto pb-base custom-scrollbar no-scrollbar">
+<div class="flex-none w-28 p-base rounded-xl glass border border-outline-variant/50 flex flex-col items-center justify-center cursor-pointer hover:border-secondary transition-all opacity-60">
+<p class="text-xs font-semibold text-outline">Oct 10</p>
+<p class="font-bold text-on-surface">$1,420</p>
+</div>
+<div class="flex-none w-28 p-base rounded-xl glass border border-outline-variant/50 flex flex-col items-center justify-center cursor-pointer hover:border-secondary transition-all opacity-60">
+<p class="text-xs font-semibold text-outline">Oct 11</p>
+<p class="font-bold text-on-surface">$1,380</p>
+</div>
+<div class="flex-none w-32 p-base rounded-xl bg-secondary-fixed active-date border-2 border-secondary flex flex-col items-center justify-center cursor-pointer relative">
+<span class="absolute -top-2 px-2 py-0.5 bg-secondary text-[10px] text-white rounded-full font-bold uppercase tracking-tighter">Cheapest</span>
+<p class="text-xs font-bold text-secondary">Oct 12</p>
+<p class="font-bold text-on-secondary-container">$1,250</p>
+</div>
+<div class="flex-none w-28 p-base rounded-xl glass border border-outline-variant/50 flex flex-col items-center justify-center cursor-pointer hover:border-secondary transition-all">
+<p class="text-xs font-semibold text-outline">Oct 13</p>
+<p class="font-bold text-on-surface">$1,290</p>
+</div>
+<div class="flex-none w-28 p-base rounded-xl glass border border-outline-variant/50 flex flex-col items-center justify-center cursor-pointer hover:border-secondary transition-all">
+<p class="text-xs font-semibold text-outline">Oct 14</p>
+<p class="font-bold text-on-surface">$1,450</p>
+</div>
+<div class="flex-none w-28 p-base rounded-xl glass border border-outline-variant/50 flex flex-col items-center justify-center cursor-pointer hover:border-secondary transition-all">
+<p class="text-xs font-semibold text-outline">Oct 15</p>
+<p class="font-bold text-on-surface">$1,310</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Floating Quick-Filter Bar -->
+<section class="mt-md px-margin-mobile md:px-margin-desktop flex justify-center sticky top-[180px] z-30 pointer-events-none">
+<div class="glass shadow-xl rounded-full p-1.5 flex gap-1 pointer-events-auto border border-white/40">
+<button class="px-md py-2 rounded-full font-label-sm bg-primary text-white transition-all duration-300" onclick="selectFilter(this)">
+                    All Flights
+                </button>
+<button class="px-md py-2 rounded-full font-label-sm text-on-surface-variant hover:bg-surface-container-high transition-all" onclick="selectFilter(this)">
+                    Cheapest
+                </button>
+<button class="px-md py-2 rounded-full font-label-sm text-on-surface-variant hover:bg-surface-container-high transition-all" onclick="selectFilter(this)">
+                    Fastest
+                </button>
+<button class="px-md py-2 rounded-full font-label-sm text-on-surface-variant hover:bg-surface-container-high transition-all flex items-center gap-xs" onclick="selectFilter(this)">
+                    Best <span class="material-symbols-outlined text-[16px]">stars</span>
+</button>
+</div>
+</section>
+<!-- Flight Cards Container -->
+<section class="mt-lg px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto space-y-md">
+<!-- Flight Card 1 (JAL) -->
+<div class="group relative bg-surface-container-lowest rounded-3xl border border-outline-variant/30 shadow-sm hover:shadow-xl transition-all duration-500 overflow-hidden">
+<div class="p-md md:p-lg">
+<div class="flex flex-col md:flex-row justify-between gap-md">
+<!-- Left: Airline & Times -->
+<div class="flex flex-col md:flex-row gap-lg flex-grow">
+<div class="flex items-center gap-md min-w-[140px]">
+<div class="w-12 h-12 bg-surface-variant rounded-xl flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-10 h-10 object-contain" data-alt="Minimalist logo of Japan Airlines, modern flat design with its iconic red crane symbol on a clean white background, rendered in a crisp vector-like style perfect for a luxury travel app interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2inSLh31h2t0JEsVFrbMFw-ynQ7q0KYGmEd_NvyOhTffVL4j9J8TMotl20BgyZacPiMZdesUbVwm5MQVTCqYS4wZnuxlCDOJ9UlTaSUX-Q2o366EGlsvYtouV729flHiEBBU_XVcdOQDZ0qZKTwtQ2lhxXRQURFkzNcm9WdK04mcmoQGsaSrTw3_eDj5WXFavxWIYTKwmSBgyDuLc9zl-9q3JucxATJ-9pQOiW-5CmTWw1ueui260nDW2ArznP4tKtj4heh0EMXc"/>
+</div>
+<div>
+<p class="font-bold text-primary">JAL</p>
+<p class="text-xs text-outline">Flight JL2</p>
+</div>
+</div>
+<div class="flex items-center justify-between flex-grow max-w-lg">
+<div class="text-center md:text-left">
+<p class="font-headline-md text-headline-md font-bold">11:05 AM</p>
+<p class="text-sm font-semibold text-outline">NRT</p>
+</div>
+<div class="flex flex-col items-center flex-grow px-md">
+<p class="text-[10px] uppercase font-bold text-secondary tracking-widest mb-1">Direct</p>
+<div class="relative w-full h-[2px] bg-outline-variant rounded-full">
+<div class="absolute -top-1 left-0 w-2 h-2 rounded-full bg-secondary"></div>
+<div class="absolute -top-1 right-0 w-2 h-2 rounded-full bg-secondary"></div>
+<span class="material-symbols-outlined absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-secondary bg-surface-container-lowest px-1" style="font-variation-settings: 'FILL' 1;">flight</span>
+</div>
+<p class="text-xs text-outline-variant mt-2 font-medium">9h 25m</p>
+</div>
+<div class="text-center md:text-right">
+<p class="font-headline-md text-headline-md font-bold">08:30 AM</p>
+<p class="text-sm font-semibold text-outline">SFO</p>
+</div>
+</div>
+</div>
+<!-- Right: Pricing & CTA -->
+<div class="flex flex-row md:flex-col items-center md:items-end justify-between md:justify-center border-t md:border-t-0 md:border-l border-outline-variant/30 pt-md md:pt-0 md:pl-lg gap-base">
+<div class="text-right">
+<p class="text-sm text-outline font-medium line-through decoration-error/40">$1,450</p>
+<p class="text-headline-md font-extrabold text-primary">$1,250</p>
+</div>
+<div class="flex items-center gap-md">
+<label class="flex items-center gap-xs cursor-pointer group/check">
+<input class="w-5 h-5 rounded-lg border-outline-variant text-secondary focus:ring-secondary/20 cursor-pointer" onchange="toggleCompare(this)" type="checkbox"/>
+<span class="text-xs font-bold text-outline group-hover/check:text-secondary transition-colors uppercase tracking-tight">Compare</span>
+</label>
+<button class="px-xl py-base bg-primary text-white rounded-full font-bold shadow-lg hover:shadow-primary/20 active:scale-95 transition-all">Select</button>
+</div>
+</div>
+</div>
+<!-- Expandable Trigger -->
+<button class="mt-md w-full flex items-center justify-center gap-xs text-xs font-bold text-secondary uppercase tracking-widest border-t border-outline-variant/20 pt-base hover:opacity-70 transition-opacity" onclick="toggleDetails('details-1')">
+                        View Flight Details <span class="material-symbols-outlined text-[18px] transition-transform" id="arrow-1">expand_more</span>
+</button>
+</div>
+<!-- Expanded Details (Hidden by default) -->
+<div class="hidden glass-dark text-white p-lg border-t border-white/10" id="details-1">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+<div>
+<h4 class="font-bold text-secondary-fixed mb-md flex items-center gap-base">
+<span class="material-symbols-outlined">info</span> Journey Details
+                            </h4>
+<div class="space-y-md border-l-2 border-white/10 ml-base pl-md relative">
+<div class="relative">
+<div class="absolute -left-[30px] top-1 w-3 h-3 rounded-full bg-secondary-fixed"></div>
+<p class="text-sm font-bold">11:05 • Narita Int'l (NRT)</p>
+<p class="text-xs text-on-surface-variant/80">Terminal 2 • Check-in opens 3h before</p>
+</div>
+<div class="py-md flex items-center gap-md text-on-primary-fixed-dim">
+<span class="material-symbols-outlined">schedule</span>
+<p class="text-xs">Boeing 787-9 • In-flight Wi-Fi • Power Outlets</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[30px] top-1 w-3 h-3 rounded-full bg-secondary-fixed"></div>
+<p class="text-sm font-bold">08:30 • San Francisco Int'l (SFO)</p>
+<p class="text-xs text-on-surface-variant/80">International Terminal • Gate G101</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col justify-between">
+<h4 class="font-bold text-secondary-fixed mb-md">Amenities Included</h4>
+<div class="grid grid-cols-3 gap-md">
+<div class="flex flex-col items-center gap-xs p-base rounded-2xl bg-white/5 border border-white/10">
+<span class="material-symbols-outlined text-secondary-fixed">restaurant</span>
+<span class="text-[10px] text-center">Premium Dining</span>
+</div>
+<div class="flex flex-col items-center gap-xs p-base rounded-2xl bg-white/5 border border-white/10">
+<span class="material-symbols-outlined text-secondary-fixed">luggage</span>
+<span class="text-[10px] text-center">2x 23kg Bags</span>
+</div>
+<div class="flex flex-col items-center gap-xs p-base rounded-2xl bg-white/5 border border-white/10">
+<span class="material-symbols-outlined text-secondary-fixed">wifi</span>
+<span class="text-[10px] text-center">High Speed</span>
+</div>
+<div class="flex flex-col items-center gap-xs p-base rounded-2xl bg-white/5 border border-white/10">
+<span class="material-symbols-outlined text-secondary-fixed">airline_seat_flat</span>
+<span class="text-[10px] text-center">Fully Flat</span>
+</div>
+<div class="flex flex-col items-center gap-xs p-base rounded-2xl bg-white/5 border border-white/10">
+<span class="material-symbols-outlined text-secondary-fixed">eco</span>
+<span class="text-[10px] text-center">Carbon Offset</span>
+</div>
+<div class="flex flex-col items-center gap-xs p-base rounded-2xl bg-white/5 border border-white/10">
+<span class="material-symbols-outlined text-secondary-fixed">tv</span>
+<span class="text-[10px] text-center">4K Display</span>
+</div>
+</div>
+<div class="mt-lg p-md rounded-2xl bg-secondary-fixed/10 border border-secondary-fixed/30 flex items-center justify-between">
+<p class="text-xs text-secondary-fixed font-bold">Fare Lock available for $15</p>
+<span class="material-symbols-outlined text-secondary-fixed">lock_clock</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Flight Card 2 (ANA) -->
+<div class="group relative bg-surface-container-lowest rounded-3xl border border-outline-variant/30 shadow-sm hover:shadow-xl transition-all duration-500 overflow-hidden">
+<div class="p-md md:p-lg">
+<div class="flex flex-col md:flex-row justify-between gap-md">
+<div class="flex flex-col md:flex-row gap-lg flex-grow">
+<div class="flex items-center gap-md min-w-[140px]">
+<div class="w-12 h-12 bg-surface-variant rounded-xl flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-10 h-10 object-contain" data-alt="The elegant logo of All Nippon Airways (ANA), featuring its distinct blue hues on a crisp white background. The styling is minimal, high-end, and integrated seamlessly into a modern travel application UI layout." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEURxkBjDwriXMTlM8nyCZZAVgqZ8AEFo4C8v2cTbIZpyJAf43dcoJN1MHXYDRgGrGRmf8kZq2jWRZ9g_uoE8gRdCXFV1nmhyB1_ZhJpTVNshCvq7x7tU6rTyOcT4D2ky4j-Qnatp3t1l_lgiEFL1AnikvMms6QoMYs6tKRTIGabQzk_yEXjdiQZNGtHt2BksquMHvWymIef4kMXap21yApze31f3SzXTxx-mWaU15gCVVet71857YeKnotD0FlC-InEqDp-dVRQU"/>
+</div>
+<div>
+<p class="font-bold text-primary">ANA</p>
+<p class="text-xs text-outline">Flight NH7</p>
+</div>
+</div>
+<div class="flex items-center justify-between flex-grow max-w-lg">
+<div class="text-center md:text-left">
+<p class="font-headline-md text-headline-md font-bold">12:40 PM</p>
+<p class="text-sm font-semibold text-outline">HND</p>
+</div>
+<div class="flex flex-col items-center flex-grow px-md">
+<p class="text-[10px] uppercase font-bold text-secondary tracking-widest mb-1">Direct</p>
+<div class="relative w-full h-[2px] bg-outline-variant rounded-full">
+<div class="absolute -top-1 left-0 w-2 h-2 rounded-full bg-secondary"></div>
+<div class="absolute -top-1 right-0 w-2 h-2 rounded-full bg-secondary"></div>
+<span class="material-symbols-outlined absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-secondary bg-surface-container-lowest px-1" style="font-variation-settings: 'FILL' 1;">flight</span>
+</div>
+<p class="text-xs text-outline-variant mt-2 font-medium">9h 45m</p>
+</div>
+<div class="text-center md:text-right">
+<p class="font-headline-md text-headline-md font-bold">10:25 AM</p>
+<p class="text-sm font-semibold text-outline">SFO</p>
+</div>
+</div>
+</div>
+<div class="flex flex-row md:flex-col items-center md:items-end justify-between md:justify-center border-t md:border-t-0 md:border-l border-outline-variant/30 pt-md md:pt-0 md:pl-lg gap-base">
+<div class="text-right">
+<p class="text-sm text-outline font-medium line-through decoration-error/40">$1,580</p>
+<p class="text-headline-md font-extrabold text-primary">$1,390</p>
+</div>
+<div class="flex items-center gap-md">
+<label class="flex items-center gap-xs cursor-pointer group/check">
+<input class="w-5 h-5 rounded-lg border-outline-variant text-secondary focus:ring-secondary/20 cursor-pointer" onchange="toggleCompare(this)" type="checkbox"/>
+<span class="text-xs font-bold text-outline group-hover/check:text-secondary transition-colors uppercase tracking-tight">Compare</span>
+</label>
+<button class="px-xl py-base bg-primary text-white rounded-full font-bold shadow-lg hover:shadow-primary/20 active:scale-95 transition-all">Select</button>
+</div>
+</div>
+</div>
+<button class="mt-md w-full flex items-center justify-center gap-xs text-xs font-bold text-secondary uppercase tracking-widest border-t border-outline-variant/20 pt-base hover:opacity-70 transition-opacity" onclick="toggleDetails('details-2')">
+                        View Flight Details <span class="material-symbols-outlined text-[18px] transition-transform" id="arrow-2">expand_more</span>
+</button>
+</div>
+<div class="hidden glass-dark text-white p-lg border-t border-white/10" id="details-2">
+<p class="text-center text-sm italic opacity-70">Loading detailed flight itinerary and meal selections...</p>
+</div>
+</div>
+<!-- Bento Ad Section / Insight -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<div class="md:col-span-2 glass rounded-3xl p-lg flex flex-col justify-between border-secondary-fixed shadow-sm">
+<div>
+<span class="px-md py-1 bg-tertiary-fixed text-tertiary-container rounded-full text-[10px] font-bold uppercase mb-md inline-block">Pro Insight</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-base">Upgrade to ANA Suite Lounge</h3>
+<p class="text-on-surface-variant max-w-lg mb-lg">Experience the highest level of hospitality at Haneda Airport. Enjoy gourmet dining, private shower suites, and a peaceful workspace before your departure.</p>
+</div>
+<button class="w-fit px-xl py-base bg-secondary text-white rounded-full font-bold hover:bg-secondary-fixed-dim hover:text-on-secondary-fixed transition-all">Add for $65</button>
+</div>
+<div class="bg-primary-container rounded-3xl p-lg relative overflow-hidden group">
+<div class="absolute inset-0 opacity-20 transition-transform duration-700 group-hover:scale-110" data-alt="An abstract, high-contrast digital pattern of interconnected flight routes globally, glowing with deep blue and soft neon accents, reflecting a sense of advanced travel technology and world-class connectivity." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC1K_oGtDkpyoIaPDavUZeoi9TYHkiQEnd738GiL8pbCB1HAVJFOMZpFcYQaEyIJTAgDPS0vJ6jkoOatrlbdvDMdBgOhpAS4IU-Llam4HyFoKzcMrU0Cphx-qtXwZGkvAMmGtptgTy7TD2E5-XLKbE2Aeg8u8pquDxYSpz5bzJ7q33n656fWexaVgXqC1ppQDc0VhqoQwkxI4RvUNfpdJOPRWqX2EEaPjghXnkNaSVC_O0_g8-N5ZOBchpuRRvqxNYQ89sisS0hhzg')"></div>
+<div class="relative z-10 flex flex-col h-full justify-between">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-4xl">eco</span>
+<div class="mt-xl">
+<h4 class="text-secondary-fixed-dim font-bold text-lg mb-xs">Eco-Conscious</h4>
+<p class="text-on-primary-container text-sm">This route emits 12% less CO2 than the industry average. We've prioritized it for you.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Flight Card 3 (United) -->
+<div class="group relative bg-surface-container-lowest rounded-3xl border border-outline-variant/30 shadow-sm hover:shadow-xl transition-all duration-500 overflow-hidden">
+<div class="p-md md:p-lg">
+<div class="flex flex-col md:flex-row justify-between gap-md">
+<div class="flex flex-col md:flex-row gap-lg flex-grow">
+<div class="flex items-center gap-md min-w-[140px]">
+<div class="w-12 h-12 bg-surface-variant rounded-xl flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-10 h-10 object-contain" data-alt="Modern logo of United Airlines, showcasing the deep blue globe mark on a clean and bright white background. The image reflects corporate efficiency and premium international travel standards for a high-end flight search UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxCLu0X_lRuPXj5iaFjCKbHqOhxEIg61zINyjdsuQv5gqZmjAr2f0dvmm5NCWIrL5wQtJ8JtsB3NbORjDqn644wEmPsZhh6zujU-Fx3-j7twGzRbIaGRtSJ8hisb7QsuwEUHkuQFhwsv6SSV2Vn4rU7EYduuAdvUQOytLT4rZ0KJ665df3mdCZTTsXYy8uN61W0Duk7ok6tYYnlLWSaY7uEWG1gSpdj5KRoryWLPtmCCiVC5TJt4oUIO172qHLm9w6PcWzADsmzS4"/>
+</div>
+<div>
+<p class="font-bold text-primary">United</p>
+<p class="text-xs text-outline">Flight UA838</p>
+</div>
+</div>
+<div class="flex items-center justify-between flex-grow max-w-lg">
+<div class="text-center md:text-left">
+<p class="font-headline-md text-headline-md font-bold">03:15 PM</p>
+<p class="text-sm font-semibold text-outline">NRT</p>
+</div>
+<div class="flex flex-col items-center flex-grow px-md">
+<p class="text-[10px] uppercase font-bold text-secondary tracking-widest mb-1">Direct</p>
+<div class="relative w-full h-[2px] bg-outline-variant rounded-full">
+<div class="absolute -top-1 left-0 w-2 h-2 rounded-full bg-secondary"></div>
+<div class="absolute -top-1 right-0 w-2 h-2 rounded-full bg-secondary"></div>
+<span class="material-symbols-outlined absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-secondary bg-surface-container-lowest px-1" style="font-variation-settings: 'FILL' 1;">flight</span>
+</div>
+<p class="text-xs text-outline-variant mt-2 font-medium">9h 15m</p>
+</div>
+<div class="text-center md:text-right">
+<p class="font-headline-md text-headline-md font-bold">08:30 AM</p>
+<p class="text-sm font-semibold text-outline">SFO</p>
+</div>
+</div>
+</div>
+<div class="flex flex-row md:flex-col items-center md:items-end justify-between md:justify-center border-t md:border-t-0 md:border-l border-outline-variant/30 pt-md md:pt-0 md:pl-lg gap-base">
+<div class="text-right">
+<p class="text-headline-md font-extrabold text-primary">$1,180</p>
+</div>
+<div class="flex items-center gap-md">
+<label class="flex items-center gap-xs cursor-pointer group/check">
+<input class="w-5 h-5 rounded-lg border-outline-variant text-secondary focus:ring-secondary/20 cursor-pointer" onchange="toggleCompare(this)" type="checkbox"/>
+<span class="text-xs font-bold text-outline group-hover/check:text-secondary transition-colors uppercase tracking-tight">Compare</span>
+</label>
+<button class="px-xl py-base bg-primary text-white rounded-full font-bold shadow-lg hover:shadow-primary/20 active:scale-95 transition-all">Select</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Sticky 'Compare Flights' Bar -->
+<div class="fixed bottom-[-120px] left-1/2 -translate-x-1/2 w-[90%] md:w-[600px] z-[60] glass-dark rounded-3xl p-md shadow-2xl transition-all duration-500 border border-white/20" id="compare-bar">
+<div class="flex items-center justify-between gap-md">
+<div class="flex items-center gap-md overflow-hidden">
+<div class="flex -space-x-4">
+<div class="w-12 h-12 rounded-full border-2 border-primary-container bg-white flex items-center justify-center p-2 z-10">
+<img class="w-full object-contain" data-alt="JAL Airline Logo for comparison tray" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEaBeEPDBMkC7WcJnPFIUwC7tLiS9Qfvl9omSN8fL6Ihny2A5s_RUVEj-FH0uxL5ks0RIWxRi7oE3QAaRn7WeVoLcvOuobJ-KTAVhLVOURvPQeF5JXgOBTSRuAV8i1eYcxesU6YMqI8XkiCyB5hG_Pp-rB4LNHGOHCVUS4qaCT5trH3KgTDZX3Cv0ImfntAIruVwPE50rQQnNaV2S7j1BDA0k5nZ6XxfcMqMMCx9v4sNSZkde8N8COCsEAK6JYIms5HXxbwPAPArs"/>
+</div>
+<div class="w-12 h-12 rounded-full border-2 border-primary-container bg-surface-container-high flex items-center justify-center p-2 z-0 opacity-50" id="compare-slot-2">
+<span class="material-symbols-outlined text-outline">add</span>
+</div>
+</div>
+<div>
+<p class="text-white font-bold text-sm"><span id="compare-count">1</span> Flights Selected</p>
+<p class="text-on-primary-container text-xs">Compare pricing and amenities</p>
+</div>
+</div>
+<div class="flex items-center gap-base">
+<button class="text-xs text-white/60 font-bold hover:text-white transition-colors uppercase px-md" onclick="clearComparison()">Clear</button>
+<button class="px-lg py-base bg-secondary text-white rounded-full font-bold shadow-lg active:scale-95 transition-all">Compare Now</button>
+</div>
+</div>
+</div>
+<!-- Concierge FAB -->
+<button class="fixed bottom-24 right-8 z-40 w-14 h-14 rounded-full bg-secondary shadow-2xl flex items-center justify-center text-white floating-ui hover:scale-110 active:scale-90 transition-all border-4 border-white/20">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">support_agent</span>
+</button>
+<!-- Bottom Navigation Anchor (Shared Component) -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface/80 dark:bg-surface-container-highest/80 backdrop-blur-xl border-t border-white/10 shadow-[0_-4px_20px_0_rgba(0,0,0,0.04)] rounded-t-xl md:hidden">
+<div class="flex justify-around items-center h-20 pb-safe px-4">
+<div class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary transition-colors active:scale-90 transition-transform">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim font-bold hover:text-primary transition-colors active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="font-label-sm text-label-sm">Explore</span>
+</div>
+<div class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary transition-colors active:scale-90 transition-transform">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="font-label-sm text-label-sm">Bookings</span>
+</div>
+<div class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary transition-colors active:scale-90 transition-transform">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-sm text-label-sm">Wishlist</span>
+</div>
+<div class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:text-primary transition-colors active:scale-90 transition-transform">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</div>
+</div>
+</nav>
+<script>
+        function toggleDetails(id) {
+            const el = document.getElementById(id);
+            const arrow = document.getElementById('arrow-' + id.split('-')[1]);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                arrow.style.transform = 'rotate(180deg)';
+            } else {
+                el.classList.add('hidden');
+                arrow.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        let selectedForCompare = 0;
+        function toggleCompare(checkbox) {
+            const bar = document.getElementById('compare-bar');
+            const countDisplay = document.getElementById('compare-count');
+            
+            if (checkbox.checked) {
+                selectedForCompare++;
+            } else {
+                selectedForCompare--;
+            }
+
+            countDisplay.innerText = selectedForCompare;
+
+            if (selectedForCompare > 0) {
+                bar.style.bottom = '24px';
+            } else {
+                bar.style.bottom = '-120px';
+            }
+        }
+
+        function clearComparison() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(cb => cb.checked = false);
+            selectedForCompare = 0;
+            document.getElementById('compare-bar').style.bottom = '-120px';
+        }
+
+        function selectFilter(btn) {
+            // Remove active classes from all siblings
+            const buttons = btn.parentElement.querySelectorAll('button');
+            buttons.forEach(b => {
+                b.classList.remove('bg-primary', 'text-white');
+                b.classList.add('text-on-surface-variant');
+            });
+            // Add active class to current
+            btn.classList.add('bg-primary', 'text-white');
+            btn.classList.remove('text-on-surface-variant');
+        }
+    </script>
+</body></html>
